@@ -2,7 +2,7 @@
 
 Disciplina: VCIOT, Engenharia de Software, 2026
 
-Equipe:
+Equipe: Arthur Sebastian Guarniz de Castro, Filipe Ribeiro Simões, William Kenzo Nakao.
 
 ## Escolha do controle
 

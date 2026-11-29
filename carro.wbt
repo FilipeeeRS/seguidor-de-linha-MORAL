@@ -1,0 +1,207 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+
+WorldInfo {
+  contactProperties [
+    ContactProperties {
+      material1 "rodizio"
+      coulombFriction [
+        0
+      ]
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.5773502691896258 0.5773502691896258 0.5773502691896258 2.0944
+  position 1.3845999021239743e-16 0 2.494273441305102
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 1.2 1.8
+  floorTileSize 1.2 1.8
+  floorAppearance PBRAppearance {
+    baseColorMap ImageTexture {
+      url [
+        "../pistas/pista.png"
+      ]
+    }
+    roughness 1
+    metalness 0
+  }
+}
+Robot {
+  translation -0.432082 -0.740889 0.00428747
+  rotation 0.8831862183285178 0.20154304982255658 0.4235121046945346 -0.013065307179585872
+  children [
+    Pose {
+      children [
+        HingeJoint {
+          jointParameters HingeJointParameters {
+            position 73.13964624540833
+            axis 0 1 0
+            anchor 0 0 0.025
+          }
+          device [
+            RotationalMotor {
+              name "motorE"
+              consumptionFactor 70
+              maxVelocity 100
+            }
+          ]
+          endPoint Solid {
+            translation 0.019317625697898397 -2.1552346256563153e-09 0.04087160175079402
+            rotation -1.6782706706682775e-08 -0.9999999999999993 -3.550966157158026e-08 2.2585773864340837
+            children [
+              DEF RodaE Pose {
+                translation 0 0.055 0.025
+                rotation 1 0 0 1.5707996938995747
+                children [
+                  Shape {
+                    appearance PBRAppearance {
+                      baseColor 1 0.3 1
+                      roughness 1
+                      metalness 0
+                    }
+                    geometry Cylinder {
+                      height 0.01
+                      radius 0.025
+                    }
+                  }
+                ]
+              }
+            ]
+            boundingObject USE RodaE
+            physics Physics {
+              density -1
+              mass 0.05
+            }
+          }
+        }
+        HingeJoint {
+          jointParameters HingeJointParameters {
+            position 81.6968512402498
+            axis 0 1 0
+            anchor 0 0 0.025
+          }
+          device [
+            RotationalMotor {
+              name "motorD"
+              consumptionFactor 70
+              maxVelocity 100
+            }
+          ]
+          endPoint Solid {
+            translation -0.0003860668847216269 2.156890836602256e-09 1.4128979170142941e-06
+            rotation -4.056205344211359e-06 -0.999999999991773 3.131939427347823e-08 6.267743012371864
+            children [
+              DEF RodaD Pose {
+                translation 0 -0.055 0.025
+                rotation 1 0 0 1.5707996938995747
+                children [
+                  Shape {
+                    appearance PBRAppearance {
+                      baseColor 1 0.3 1
+                      roughness 1
+                      metalness 0
+                    }
+                    geometry Cylinder {
+                      height 0.01
+                      radius 0.025
+                    }
+                  }
+                ]
+              }
+            ]
+            name "solid(1)"
+            boundingObject USE RodaD
+            physics Physics {
+              density -1
+              mass 0.05
+            }
+          }
+        }
+        DEF Corpo Pose {
+          translation 0 0 0.07
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 1 0.7 0.4
+                roughness 1
+                metalness 0
+              }
+              geometry Box {
+                size 0.1 0.1 0.09
+              }
+            }
+          ]
+        }
+        Camera {
+          translation 0.05 0 0.14
+          rotation 0 1 0 1.0471996938995747
+          children [
+            Pose {
+              rotation 0 1 0 1.1780996938995747
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 1 0.1 0.1
+                    roughness 1
+                    metalness 0
+                  }
+                  geometry Cylinder {
+                    height 0.04
+                    radius 0.015
+                  }
+                }
+              ]
+            }
+          ]
+          width 126
+          height 128
+        }
+      ]
+    }
+    DEF RodizioF Pose {
+      translation 0.04 0 0.0105
+      children [
+        DEF EsferaRodizio Shape {
+          appearance PBRAppearance {
+            baseColor 0.3 0.3 0.3
+            roughness 1
+            metalness 0
+          }
+          geometry Sphere {
+            radius 0.01
+            subdivision 2
+          }
+        }
+      ]
+    }
+    DEF RodizioT Pose {
+      translation -0.04 0 0.0105
+      children [
+        USE EsferaRodizio
+      ]
+    }
+  ]
+  contactMaterial "rodizio"
+  boundingObject Group {
+    children [
+      USE Corpo
+      USE RodizioF
+      USE RodizioT
+    ]
+  }
+  physics Physics {
+    density -1
+    mass 0.05
+  }
+  controller "car_control"
+  supervisor TRUE
+}
