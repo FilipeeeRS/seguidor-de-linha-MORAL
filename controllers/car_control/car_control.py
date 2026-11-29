@@ -1,6 +1,8 @@
-from controller import Robot
+from controller import Supervisor
 import cv2
 import numpy as np
+
+# equipe: Arthur Sebastian Guarniz de Castro, Filipe Ribeiro Simões, William Kenzo Nakao.
 
 # deixa False para rodar sem as janelas do opencv
 MOSTRAR_JANELAS = True
@@ -52,7 +54,10 @@ def centro_da_linha(linha, topo, base):
     return int(m["m10"] / m["m00"]), topo + int(m["m01"] / m["m00"])
 
 
-robot = Robot()
+robot = Supervisor()
+
+robot.setLabel(0, "Arthur Sebastian, Filipe Ribeiro, William Kenzo", 0.02, 0.02, 0.08, 0xFF0000, 0, "Arial")
+
 timestep = int(robot.getBasicTimeStep())
 
 motorE = robot.getDevice('motorE')
@@ -99,7 +104,11 @@ while robot.step(timestep) != -1:
         cv2.rectangle(visao, (0, TOPO), (largura - 1, BASE), (255, 160, 0), 1)
         if centro:
             cv2.circle(visao, centro, 4, (0, 200, 0), -1)
-        cv2.imshow("Camera", cv2.resize(visao, None, fx=3, fy=3, interpolation=cv2.INTER_NEAREST))
+        
+        # Amplia primeiro para o texto ficar nítido e caber na janela
+        visao_ampliada = cv2.resize(visao, None, fx=3, fy=3, interpolation=cv2.INTER_NEAREST)
+        
+        cv2.imshow("Camera", visao_ampliada)
         cv2.imshow("Linha detectada", cv2.resize(linha, None, fx=3, fy=3, interpolation=cv2.INTER_NEAREST))
         cv2.waitKey(1)
 
