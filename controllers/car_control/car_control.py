@@ -17,10 +17,14 @@ KD = 0.25
 
 # a linha dá uns 30 de cinza e a sombra do carro uns 90, por isso 60
 LIMIAR_PRETO = 60
+# contorno menor que isso é ruído, não linha
 AREA_MINIMA = 60
 
+# parte da faixa de baixo da imagem que precisa estar vermelha para contar como chegada
 FRACAO_CHEGADA = 0.15
+# segundos que o carro ainda anda depois de ver a chegada, para parar em cima da faixa
 TEMPO_CHEGADA = 0.6
+# segundos girando atrás da linha antes de desistir e parar
 TEMPO_PERDIDO = 3.0
 
 
@@ -98,6 +102,8 @@ while robot.step(timestep) != -1:
     vermelho = mascara_vermelha(frame)
     linha = mascara_linha(frame, vermelho)
     centro = centro_da_linha(linha, TOPO, BASE)
+    # viu_chegada: tem vermelho em qualquer lugar da imagem
+    # chegada: quanto da parte de baixo (abaixo de BASE) já está vermelha
     viu_chegada = np.count_nonzero(vermelho) > AREA_MINIMA
     chegada = np.mean(vermelho[BASE:, :] > 0)
 
@@ -147,8 +153,10 @@ while robot.step(timestep) != -1:
 
     # distância da linha até o meio da imagem, de -1 (esquerda) até 1 (direita)
     erro = (centro[0] - largura / 2) / (largura / 2)
+    # variação do erro por segundo (o timestep vem em ms)
     derivada = (erro - erro_anterior) / (timestep / 1000)
     erro_anterior = erro
+    # erro pequeno não muda o lado, senão troca à toa com a linha quase no meio
     if abs(erro) > 0.05:
         ultimo_lado = 1.0 if erro > 0 else -1.0
 
