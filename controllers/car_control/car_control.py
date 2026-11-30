@@ -2,7 +2,7 @@ from controller import Supervisor
 import cv2
 import numpy as np
 
-# equipe: Arthur Sebastian Guarniz de Castro, Filipe Ribeiro Simões, William Kenzo Nakao.
+# equipe: Anderson Lucas do Nascimento Gondim, Arthur Sebastian Guarniz de Castro, Filipe Ribeiro Simões, William Kenzo Nakao.
 
 # deixa False para rodar sem as janelas do opencv
 MOSTRAR_JANELAS = True
@@ -60,9 +60,10 @@ def centro_da_linha(linha, topo, base):
 
 robot = Supervisor()
 
-# nomes da equipe embaixo na tela do webots, fora da pista
-robot.setLabel(0, "Equipe: Arthur Sebastian Guarniz de Castro, Filipe Ribeiro Simões, William Kenzo Nakao",
-               0.18, 0.92, 0.065, 0xFF0000, 0, "Arial")
+# nomes da equipe no alto da tela do webots, fora da pista
+robot.setLabel(0, "Equipe: Anderson Lucas do Nascimento Gondim, Arthur Sebastian Guarniz de Castro,\n"
+                  "Filipe Ribeiro Simões, William Kenzo Nakao",
+               0.18, 0.03, 0.05, 0xFFFFFF, 0, "Arial")
 
 timestep = int(robot.getBasicTimeStep())
 

@@ -15,8 +15,8 @@ WorldInfo {
   ]
 }
 Viewpoint {
-  orientation 0.563738 0.000000 -0.825954 3.141593
-  position 0.95 -0.17 2.3
+  orientation -0.278612 0.098706 0.955318 2.488897
+  position 1.65 -1.8 1.6
 }
 TexturedBackground {
 }

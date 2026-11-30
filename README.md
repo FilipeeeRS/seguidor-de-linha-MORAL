@@ -4,7 +4,7 @@ Disciplina: VCIOT, Engenharia de Software, 2026
 
 Grupo 19
 
-Equipe: Arthur Sebastian Guarniz de Castro, Filipe Ribeiro Simões, William Kenzo Nakao.
+Equipe: Anderson Lucas do Nascimento Gondim, Arthur Sebastian Guarniz de Castro, Filipe Ribeiro Simões, William Kenzo Nakao.
 
 ## Escolha do controle
 
