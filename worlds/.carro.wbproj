@@ -8,4 +8,4 @@ orthographicViewHeight: 1
 textFiles: 0 "controllers/car_control/car_control.py"
 globalOptionalRendering: LightSensorRays::DistanceSensorRays
 consoles: Console:All:All
-renderingDevicePerspectives: robot:camera;1;2.04199;0.0396635;0
+renderingDevicePerspectives: robot:camera;0;2.04199;0.0396635;0

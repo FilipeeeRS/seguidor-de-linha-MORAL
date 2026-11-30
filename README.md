@@ -1,6 +1,6 @@
 # Line follower
 
-College project for my VCIOT class at PUC-Campinas. A small car in Webots follows a black line using its camera.
+College project for our VCIOT class at PUC-Campinas. A small car in Webots follows a black line using its camera.
 
 Made with Python, OpenCV and a PD controller.
 

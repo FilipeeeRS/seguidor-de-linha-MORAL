@@ -56,7 +56,9 @@ def centro_da_linha(linha, topo, base):
 
 robot = Supervisor()
 
-robot.setLabel(0, "Arthur Sebastian, Filipe Ribeiro, William Kenzo", 0.02, 0.02, 0.08, 0xFF0000, 0, "Arial")
+# nomes da equipe embaixo na tela do webots, fora da pista
+robot.setLabel(0, "Equipe: Arthur Sebastian Guarniz de Castro, Filipe Ribeiro Simões, William Kenzo Nakao",
+               0.18, 0.92, 0.065, 0xFF0000, 0, "Arial")
 
 timestep = int(robot.getBasicTimeStep())
 
@@ -104,11 +106,7 @@ while robot.step(timestep) != -1:
         cv2.rectangle(visao, (0, TOPO), (largura - 1, BASE), (255, 160, 0), 1)
         if centro:
             cv2.circle(visao, centro, 4, (0, 200, 0), -1)
-        
-        # Amplia primeiro para o texto ficar nítido e caber na janela
-        visao_ampliada = cv2.resize(visao, None, fx=3, fy=3, interpolation=cv2.INTER_NEAREST)
-        
-        cv2.imshow("Camera", visao_ampliada)
+        cv2.imshow("Camera", cv2.resize(visao, None, fx=3, fy=3, interpolation=cv2.INTER_NEAREST))
         cv2.imshow("Linha detectada", cv2.resize(linha, None, fx=3, fy=3, interpolation=cv2.INTER_NEAREST))
         cv2.waitKey(1)
 

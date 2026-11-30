@@ -26,6 +26,8 @@ A pista é nova (`pistas/pista.png`): aberta, com início e fim, e curvas para o
 
 O carro ganhou caixa de colisão e dois rodízios sem atrito. No original, sem caixa de colisão, o Webots usava uma matriz de inércia padrão muito grande, e o carro derrapava e saía da pista nas curvas.
 
+O controller é um `Supervisor` só para escrever os nomes da equipe na tela do Webots com `setLabel`. O quadro da câmera do próprio Webots fica desligado, porque as janelas do OpenCV já mostram a imagem da câmera e a linha detectada.
+
 ## Como executar
 
 Requisitos: Webots R2025a e Python 3 com as bibliotecas abaixo.
